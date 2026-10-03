@@ -1,0 +1,65 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d9d3c7;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  color: var(--text-h);
+  background: #fff;
+  border: 1px solid #d9d3c7;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button[aria-current='page'] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.page,
+.home {
+  padding: 32px 24px 48px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  color: var(--text-h);
+  font-size: 40px;
+  letter-spacing: -0.8px;
+}
+
+p[role='alert'] {
+  color: #8a2b2b;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}
