@@ -25,6 +25,20 @@ export function Shell({ seccion, onNavigate, children }) {
           >
             Reservas
           </button>
+          <button
+            type="button"
+            aria-current={seccion === 'asistente' ? 'page' : undefined}
+            onClick={() => onNavigate('asistente')}
+          >
+            Asistente
+          </button>
+          <button
+            type="button"
+            aria-current={seccion === 'buscador' ? 'page' : undefined}
+            onClick={() => onNavigate('buscador')}
+          >
+            Buscador
+          </button>
         </nav>
       </header>
       <main>{children}</main>

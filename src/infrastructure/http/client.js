@@ -1,11 +1,12 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+const API_URL = import.meta.env.VITE_API_URL
 
 export async function request(path, options = {}) {
+  const esArchivo = typeof FormData !== 'undefined' && options.body instanceof FormData
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       Accept: 'application/json',
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.body && !esArchivo ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
   })

@@ -2,7 +2,7 @@
 
 Frontend en React (Vite). Esta carpeta consume la API. Los endpoints los publica el otro repositorio, `AgenciaDeViajes_BrujulaTravelDev`.
 
-La base de la API es `VITE_API_URL` en `.env`. Copia `.env.example` si aún no tienes ese archivo. Con el campo vacío se usa `http://localhost:3000`.
+La base de la API es `VITE_API_URL` en `.env`. Copia `.env.example` si aún no tienes ese archivo.
 
 ## Arranque
 
@@ -12,6 +12,14 @@ npm run dev
 ```
 
 La app queda en `http://localhost:5173`.
+
+## Pantallas
+
+El menú abre Inicio, Destinos, Reservas, Asistente y Buscador.
+
+Destinos carga la lista al entrar y pone las fotos de cada destino en una fila, con la descripción debajo. El asistente envía la pregunta y, si hay un id de usuario, la guarda en su historial. Al entrar muestra esas consultas de la más reciente a la más antigua, con la fecha y la respuesta. El buscador deja elegir texto a texto, texto a imagen e imagen a imagen. La búsqueda que parte de una foto muestra la vista previa antes de enviarla. Si el backend no responde, la pantalla avisa y sigue en pie.
+
+Las pruebas están en `npm test`.
 
 ## Cómo viaja un dato
 

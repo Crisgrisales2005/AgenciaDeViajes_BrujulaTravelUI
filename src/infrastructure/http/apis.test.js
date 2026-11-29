@@ -1,0 +1,102 @@
+import { afterEach, expect, test, vi } from 'vitest'
+import { busquedaApi } from './busquedaApi.js'
+import { ragApi } from './ragApi.js'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+function respuesta(cuerpo) {
+  return {
+    ok: true,
+    status: 200,
+    json: async () => cuerpo,
+  }
+}
+
+test('las rutas de búsqueda están registradas', async () => {
+  const { ENDPOINTS } = await import('./endpoints.js')
+  expect(ENDPOINTS.BUSQUEDA.BASE).toBe('/api/search')
+  expect(ENDPOINTS.BUSQUEDA.IMAGEN).toBe('/api/search/imagen')
+})
+
+test('el buscador envía idioma y etiquetas a /api/search', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta({ resultados: [] }))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await busquedaApi.buscar({
+    tipo: 'texto-texto',
+    consulta: 'playa',
+    filtros: { idioma: 'es', etiquetas: ['historia', 'caribe'] },
+  })
+
+  const [url, options] = fetchMock.mock.calls[0]
+  expect(url).toBe('http://localhost:3000/api/search')
+  expect(JSON.parse(options.body)).toEqual({
+    consulta: 'playa',
+    modo: 'semantico',
+    filtros: { idioma: 'es', etiquetas: ['historia', 'caribe'] },
+  })
+})
+
+test('texto-imagen usa el modo imagen y no manda filtros', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta({ resultados: [] }))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await busquedaApi.buscar({
+    tipo: 'texto-imagen',
+    consulta: 'murallas',
+    filtros: { idioma: 'es', etiquetas: ['caribe'] },
+  })
+
+  const cuerpo = JSON.parse(fetchMock.mock.calls[0][1].body)
+  expect(cuerpo).toEqual({ consulta: 'murallas', modo: 'imagen' })
+})
+
+test('imagen-imagen sube la foto a /api/search/imagen', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta({ resultados: [] }))
+  vi.stubGlobal('fetch', fetchMock)
+  const archivo = new File(['foto'], 'playa.jpg', { type: 'image/jpeg' })
+
+  await busquedaApi.buscar({ tipo: 'imagen-imagen', archivo })
+
+  const [url, options] = fetchMock.mock.calls[0]
+  expect(url).toBe('http://localhost:3000/api/search/imagen')
+  expect(options.body).toBeInstanceOf(FormData)
+  expect(options.body.get('archivo')).toBe(archivo)
+  expect(options.headers['Content-Type']).toBeUndefined()
+})
+
+test('el asistente envía la pregunta a /api/rag', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta({ respuesta: 'ok', fuentes: [] }))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await ragApi.preguntar('¿Qué hay en Cartagena?')
+
+  const [url, options] = fetchMock.mock.calls[0]
+  expect(url).toBe('http://localhost:3000/api/rag')
+  expect(JSON.parse(options.body)).toEqual({ pregunta: '¿Qué hay en Cartagena?' })
+})
+
+test('el asistente guarda la consulta a nombre del usuario', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta({ respuesta: 'ok', fuentes: [] }))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await ragApi.preguntar('¿Qué hay en Cartagena?', 'usuario-1')
+
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+    pregunta: '¿Qué hay en Cartagena?',
+    usuario_id: 'usuario-1',
+  })
+})
+
+test('el historial se pide solo del usuario indicado', async () => {
+  const fetchMock = vi.fn().mockResolvedValue(respuesta([]))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await ragApi.historial('usuario-1')
+
+  const [url, options] = fetchMock.mock.calls[0]
+  expect(url).toBe('http://localhost:3000/api/usuarios/usuario-1/historial')
+  expect(options.method).toBeUndefined()
+})

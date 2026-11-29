@@ -7,4 +7,18 @@ export const ENDPOINTS = {
     BASE: '/api/reservas',
     BY_ID: (id) => `/api/reservas/${id}`,
   },
+  BUSQUEDA: {
+    BASE: '/api/search',
+    IMAGEN: '/api/search/imagen',
+  },
+  RAG: {
+    BASE: '/api/rag',
+  },
+  GUIAS: {
+    BASE: '/api/guias',
+    BY_ID: (id) => `/api/guias/${id}`,
+  },
+  USUARIOS: {
+    HISTORIAL: (id) => `/api/usuarios/${id}/historial`,
+  },
 }
