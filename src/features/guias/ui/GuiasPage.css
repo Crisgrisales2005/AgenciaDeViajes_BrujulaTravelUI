@@ -1,0 +1,71 @@
+.guias__filtro {
+  min-width: min(100%, 280px);
+}
+
+.guias__grupo {
+  margin-top: 28px;
+}
+
+.guias__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.guias__cabeza h2 {
+  margin: 0;
+}
+
+.guias__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guias__guia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--bruma);
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.guias__guia:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1.5px var(--esmeralda),
+    var(--sombra);
+}
+
+.guias__titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: var(--selva);
+}
+
+.guias__fotos {
+  flex: none;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: var(--exito-fondo);
+  color: var(--exito);
+  font-weight: 500;
+  font-size: 0.8rem;
+}

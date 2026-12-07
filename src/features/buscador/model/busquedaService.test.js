@@ -68,7 +68,7 @@ test('sin resultados marca el estado vacío', async () => {
   expect(resultado.error).toBe('')
 })
 
-test('si el backend no responde, devuelve un mensaje y no lanza', async () => {
+test('si la búsqueda falla, devuelve un mensaje y no lanza', async () => {
   const service = crearBusquedaService({
     buscar: vi.fn().mockRejectedValue(new Error('caído')),
   })
@@ -77,5 +77,5 @@ test('si el backend no responde, devuelve un mensaje y no lanza', async () => {
 
   expect(resultado.items).toEqual([])
   expect(resultado.vacio).toBe(false)
-  expect(resultado.error).toMatch(/backend/i)
+  expect(resultado.error).toBe('No se pudo buscar. Inténtalo de nuevo en un momento.')
 })

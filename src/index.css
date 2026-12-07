@@ -1,13 +1,104 @@
-:root {
-  --text: #3d4a45;
-  --text-h: #10231c;
-  --bg: #f6f3ec;
-  --accent: #0f6e56;
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+/* Marca Brújula Travel: fuentes, colores y estilos base. El detalle está en el README. */
 
-  font: 18px/1.45 var(--sans);
-  color: var(--text);
-  background: var(--bg);
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fuentes/alegreya-variable.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fuentes/alegreya-variable-cursiva.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('./assets/fuentes/alegreya-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('./assets/fuentes/alegreya-sans-400-cursiva.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('./assets/fuentes/alegreya-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('./assets/fuentes/alegreya-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Verdes */
+  --selva: #0b4534;
+  --esmeralda: #0b6b4f;
+  --helecho: #3fa77a;
+  --brote: #a9e0c3;
+  --niebla: #edf5ef;
+
+  /* Neutros */
+  --papel: #ffffff;
+  --bruma: #d5e3da;
+  --liquen: #52645b;
+  --tinta: #17261f;
+
+  /* Acento */
+  --guayacan: #f2b705;
+  --miel: #8a6100;
+
+  /* Estados: texto y fondo */
+  --exito: #0a5a41;
+  --exito-fondo: #d9f0e4;
+  --aviso: #8a6100;
+  --aviso-fondo: #fcf0c8;
+  --info: #1f6078;
+  --info-fondo: #ddeef4;
+  --error: #b23a22;
+  --error-fondo: #fbe5de;
+
+  --fuente-titulo: 'Alegreya', Georgia, serif;
+  --fuente-texto: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --ancho: 1120px;
+  --radio: 16px;
+  --sombra: 0 20px 34px -30px rgba(11, 69, 52, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 17 px con el tamaño por defecto del navegador. */
+  font-size: 106.25%;
+  font-family: var(--fuente-texto);
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--niebla);
+  /* Alegreya trae cifras antiguas por defecto; en fechas y precios se leen mejor las alineadas. */
+  font-variant-numeric: lining-nums;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -18,14 +109,74 @@ body {
 }
 
 #root {
-  max-width: 960px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  line-height: 1.1;
+  color: var(--selva);
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  letter-spacing: -0.012em;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 1.65rem;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--esmeralda);
+  text-underline-offset: 0.2em;
+}
+
+/* El foco se ve sobre claro (borde Selva) y sobre verde (aro Guayacán). */
+:focus-visible {
+  outline: 3px solid var(--selva);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--guayacan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

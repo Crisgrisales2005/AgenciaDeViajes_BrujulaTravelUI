@@ -1,0 +1,20 @@
+.consultas {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consultas > .tarjeta {
+  padding: 14px 20px 16px;
+}
+
+.consultas__pregunta {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--selva);
+}

@@ -1,0 +1,19 @@
+.reserva h2 {
+  margin: 0;
+}
+
+.reserva__pagos {
+  margin-top: 14px;
+}
+
+.reserva__pagos ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.reserva__pagos li {
+  padding: 6px 0;
+  border-top: 1px solid var(--bruma);
+}

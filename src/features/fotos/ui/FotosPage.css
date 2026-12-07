@@ -1,0 +1,8 @@
+.fotos__filtro {
+  min-width: min(100%, 280px);
+}
+
+/* La foto que llega del buscador se ve sola y en grande. */
+.galeria--una {
+  grid-template-columns: minmax(0, 560px);
+}

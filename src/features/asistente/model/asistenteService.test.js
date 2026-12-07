@@ -16,7 +16,7 @@ test('devuelve la respuesta y las fuentes', async () => {
   expect(resultado.fuentes).toHaveLength(1)
 })
 
-test('si el backend no responde, devuelve un mensaje y no lanza', async () => {
+test('si el asistente no responde, devuelve un mensaje y no lanza', async () => {
   const service = crearAsistenteService({
     preguntar: vi.fn().mockRejectedValue(new Error('falló')),
     historial: vi.fn(),
@@ -26,7 +26,7 @@ test('si el backend no responde, devuelve un mensaje y no lanza', async () => {
 
   expect(resultado.respuesta).toBe('')
   expect(resultado.fuentes).toEqual([])
-  expect(resultado.error).toMatch(/backend/i)
+  expect(resultado.error).toBe('No se pudo consultar el asistente. Inténtalo de nuevo en un momento.')
 })
 
 test('pregunta con usuario y el historial sale de más reciente a más antiguo', async () => {
@@ -55,5 +55,5 @@ test('un usuario inexistente no rompe la pantalla', async () => {
   const resultado = await service.historial('usuario-1')
 
   expect(resultado.items).toEqual([])
-  expect(resultado.error).toBe('No existe ese usuario.')
+  expect(resultado.error).toBe('No se encontró esa cuenta.')
 })

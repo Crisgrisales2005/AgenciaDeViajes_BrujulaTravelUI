@@ -1,0 +1,72 @@
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tipos legend {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.tipos__opcion {
+  position: relative;
+  display: inline-flex;
+}
+
+/* El botón de opción queda oculto a la vista pero sigue recibiendo el foco y las flechas. */
+.tipos__opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tipos__opcion span {
+  padding: 0.5em 1em;
+  border: 1.5px solid var(--bruma);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--esmeralda);
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.2;
+}
+
+.tipos__opcion input:checked + span {
+  border-color: var(--esmeralda);
+  background: var(--esmeralda);
+  color: #fff;
+}
+
+.tipos__opcion input:focus-visible + span {
+  outline: 3px solid var(--selva);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--guayacan);
+}
+
+.vista-previa {
+  max-width: 240px;
+  border-radius: 12px;
+}
+
+.resultados {
+  margin-top: 6px;
+}
+
+.resultados > .tarjeta {
+  display: grid;
+  gap: 6px;
+}
+
+.resultados__afinidad {
+  font-size: 0.82rem;
+  color: var(--liquen);
+}

@@ -1,0 +1,51 @@
+.turno {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+  margin: 18px 0;
+}
+
+/* La pregunta va a la derecha, como en una conversación. */
+.turno__pregunta {
+  justify-self: end;
+  max-width: 85%;
+  padding: 10px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--esmeralda);
+  color: #fff;
+  font-weight: 500;
+}
+
+.turno__respuesta {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 18px;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.turno__sin-fuentes {
+  font-size: 0.92rem;
+  color: var(--liquen);
+}
+
+.turno__fuentes {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turno__fuentes li {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--niebla);
+}
+
+.turno__guia {
+  font-weight: 700;
+  color: var(--selva);
+}

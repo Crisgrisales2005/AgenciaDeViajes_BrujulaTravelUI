@@ -19,7 +19,7 @@ function respuestaDe(data) {
 
 const FALLO = {
   items: [],
-  error: 'No se pudo buscar. Revisa que el backend esté en marcha.',
+  error: 'No se pudo buscar. Inténtalo de nuevo en un momento.',
   vacio: false,
 }
 
