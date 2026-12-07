@@ -14,7 +14,7 @@ export function crearDestinoService(adapter) {
       } catch {
         return {
           items: [],
-          error: 'No se pudieron cargar los destinos. Revisa que el backend esté en marcha.',
+          error: 'No se pudieron cargar los destinos. Inténtalo de nuevo en un momento.',
         }
       }
     },

@@ -1,0 +1,24 @@
+.incidente h2 {
+  margin: 0;
+}
+
+.incidente > p {
+  margin-top: 6px;
+}
+
+.incidente__solucion {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--exito-fondo);
+  box-shadow: inset 3px 0 0 var(--exito);
+}
+
+.incidente__solucion .rotulo {
+  color: var(--exito);
+}
+
+.incidente__pendiente {
+  font-style: italic;
+  color: var(--liquen);
+}

@@ -1,0 +1,8 @@
+/* Dentro de la cuenta los títulos de las tarjetas bajan un nivel: el bloque ya tiene su título. */
+.cuenta .tarjeta h2 {
+  font-size: 1.3rem;
+}
+
+.cuenta .pagina__bloque:first-of-type {
+  margin-top: 8px;
+}

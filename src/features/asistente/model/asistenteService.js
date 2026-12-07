@@ -7,7 +7,7 @@ export function crearAsistenteService(adapter) {
     async historial(usuarioId) {
       const id = String(usuarioId ?? '').trim()
       if (!id) {
-        return { items: [], error: 'Escribe el id del usuario.' }
+        return { items: [], error: 'No hay una cuenta para consultar.' }
       }
 
       try {
@@ -16,14 +16,14 @@ export function crearAsistenteService(adapter) {
       } catch (error) {
         const mensaje = String(error?.message ?? '')
         if (mensaje.includes('404')) {
-          return { items: [], error: 'No existe ese usuario.' }
+          return { items: [], error: 'No se encontró esa cuenta.' }
         }
         if (mensaje.includes('422')) {
-          return { items: [], error: 'El identificador del usuario no es válido.' }
+          return { items: [], error: 'No se encontró esa cuenta.' }
         }
         return {
           items: [],
-          error: 'No se pudo cargar el historial. Revisa que el backend esté en marcha.',
+          error: 'No se pudo cargar el historial. Inténtalo de nuevo en un momento.',
         }
       }
     },
@@ -50,7 +50,7 @@ export function crearAsistenteService(adapter) {
         return {
           respuesta: '',
           fuentes: [],
-          error: 'No se pudo consultar el asistente. Revisa que el backend esté en marcha.',
+          error: 'No se pudo consultar el asistente. Inténtalo de nuevo en un momento.',
         }
       }
     },

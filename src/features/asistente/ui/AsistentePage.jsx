@@ -1,44 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { Cargando, Fallo } from '../../../shared/ui/Aviso.jsx'
+import { Consultas } from './Consultas.jsx'
+import './AsistentePage.css'
 
-export function AsistentePage({ preguntar, listarHistorial, usuarioInicial = '' }) {
-  const [usuarioId, setUsuarioId] = useState(usuarioInicial)
-  const [usuarioActivo, setUsuarioActivo] = useState(usuarioInicial.trim())
+// usuarioId: la cuenta a la que se guardan las consultas. No se muestra ni se edita en pantalla.
+// onVerFuente(fuente): abre la guía citada. El asistente la entrega por título y destino.
+export function AsistentePage({ preguntar, listarHistorial, usuarioId = '', onVerFuente }) {
   const [pregunta, setPregunta] = useState('')
   const [turnos, setTurnos] = useState([])
-  const [historial, setHistorial] = useState([])
   const [error, setError] = useState('')
-  const [errorHistorial, setErrorHistorial] = useState('')
   const [cargando, setCargando] = useState(false)
-
-  useEffect(() => {
-    if (!listarHistorial || !usuarioActivo) {
-      setHistorial([])
-      setErrorHistorial('')
-      return undefined
-    }
-
-    let activo = true
-
-    async function cargar() {
-      const resultado = await listarHistorial(usuarioActivo)
-      if (!activo) return
-      setHistorial(resultado.items)
-      setErrorHistorial(resultado.error)
-    }
-
-    cargar()
-    return () => {
-      activo = false
-    }
-  }, [listarHistorial, usuarioActivo])
+  const [respondidas, setRespondidas] = useState(0)
 
   async function onEnviar(event) {
     event.preventDefault()
     setCargando(true)
     setError('')
-    const id = usuarioId.trim()
-    setUsuarioActivo(id)
-    const resultado = await preguntar(pregunta, id)
+    const resultado = await preguntar(pregunta, usuarioId.trim())
     setCargando(false)
     if (resultado.error) {
       setError(resultado.error)
@@ -53,73 +31,71 @@ export function AsistentePage({ preguntar, listarHistorial, usuarioInicial = '' 
       },
     ])
     setPregunta('')
+    setRespondidas((previas) => previas + 1)
   }
 
   return (
-    <section className="page" aria-busy={cargando}>
+    <section className="pagina" aria-busy={cargando}>
       <h1>Asistente</h1>
-      <p>Pregunta sobre las guías. La respuesta usa solo lo que está en ellas.</p>
-      <form className="formulario" onSubmit={onEnviar}>
-        <label>
-          Usuario
-          <input
-            value={usuarioId}
-            onChange={(event) => setUsuarioId(event.target.value)}
-            onBlur={() => setUsuarioActivo(usuarioId.trim())}
-          />
-        </label>
-        <label>
+      <p className="pagina__entrada">Pregunta lo que quieras sobre los destinos. Responde solo con lo que dicen las guías.</p>
+      <form className="tarjeta formulario" onSubmit={onEnviar}>
+        <label className="campo">
           Pregunta
           <textarea
             value={pregunta}
             rows={3}
+            placeholder="¿Qué puedo hacer en el centro amurallado de Cartagena?"
             onChange={(event) => setPregunta(event.target.value)}
           />
         </label>
-        <button type="submit" disabled={cargando}>
-          {cargando ? 'Consultando…' : 'Enviar'}
-        </button>
+        <div>
+          <button type="submit" className="boton boton--primario" disabled={cargando}>
+            {cargando ? 'Consultando…' : 'Preguntar'}
+          </button>
+        </div>
       </form>
-      {cargando ? <p role="status">Consultando al asistente…</p> : null}
-      {error ? <p role="alert">{error}</p> : null}
+      {cargando ? <Cargando>Consultando al asistente…</Cargando> : null}
+      {error ? <Fallo>{error}</Fallo> : null}
+
       {turnos.map((turno, indice) => (
         <article className="turno" key={`${turno.pregunta}-${indice}`}>
-          <p>{turno.pregunta}</p>
-          <p>{turno.respuesta}</p>
-          {turno.fuentes.length === 0 ? (
-            <p className="vacio">
-              No hay fragmentos para citar. Prueba preguntando por el centro amurallado de Cartagena.
-            </p>
-          ) : (
-            <details>
-              <summary>Fuentes</summary>
-              <ul>
-                {turno.fuentes.map((fuente, fuenteIndice) => (
-                  <li key={`${fuente.guia}-${fuenteIndice}`}>
-                    <p>{fuente.guia}</p>
-                    <p>Destino: {fuente.destino}</p>
-                    <p>{fuente.fragmento}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
+          <p className="turno__pregunta">{turno.pregunta}</p>
+          <div className="tarjeta turno__respuesta">
+            <p>{turno.respuesta}</p>
+            {turno.fuentes.length === 0 ? (
+              <p className="turno__sin-fuentes">
+                No hay guías que citar. Prueba preguntando por el centro amurallado de Cartagena.
+              </p>
+            ) : (
+              <details>
+                <summary>Fuentes</summary>
+                <ul className="turno__fuentes">
+                  {turno.fuentes.map((fuente, fuenteIndice) => (
+                    <li key={`${fuente.guia}-${fuenteIndice}`}>
+                      {onVerFuente && fuente.guia ? (
+                        <button type="button" className="camino" onClick={() => onVerFuente(fuente)}>
+                          {fuente.guia}
+                        </button>
+                      ) : (
+                        <p className="turno__guia">{fuente.guia}</p>
+                      )}
+                      {fuente.destino ? <p className="lugar">{fuente.destino}</p> : null}
+                      <p>{fuente.fragmento}</p>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
         </article>
       ))}
-      <h2>Últimas consultas</h2>
-      {errorHistorial ? <p role="alert">{errorHistorial}</p> : null}
-      {usuarioActivo && !errorHistorial && historial.length === 0 ? (
-        <p className="vacio">Todavía no hay consultas guardadas.</p>
+
+      {listarHistorial && usuarioId ? (
+        <div className="pagina__bloque">
+          <h2>Últimas consultas</h2>
+          <Consultas listar={listarHistorial} usuarioId={usuarioId} vez={respondidas} />
+        </div>
       ) : null}
-      <ul className="historial">
-        {historial.map((entrada, indice) => (
-          <li className="turno" key={`${entrada.fecha}-${indice}`}>
-            <p>{entrada.consulta}</p>
-            <p>{entrada.fecha}</p>
-            <p>{entrada.respuesta}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

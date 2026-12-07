@@ -1,0 +1,25 @@
+.resenas {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bruma);
+}
+
+.resenas ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.resenas li {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--niebla);
+}
+
+.resenas__estrellas {
+  letter-spacing: 0.08em;
+  color: var(--guayacan);
+  -webkit-text-stroke: 0.6px #c99400;
+}

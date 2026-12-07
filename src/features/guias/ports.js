@@ -1,4 +1,4 @@
-const METODOS = ['listar']
+const METODOS = ['listar', 'listarPagina', 'obtener']
 
 export function comoPuertoDeGuias(adapter) {
   for (const metodo of METODOS) {

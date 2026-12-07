@@ -1,0 +1,28 @@
+# HU-DAT-005: instala, revisa el estilo, prueba y compila en cada Pull Request hacia main.
+name: Interfaz
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # .env no se versiona; las pruebas y el build solo necesitan la URL del backend local.
+      VITE_API_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

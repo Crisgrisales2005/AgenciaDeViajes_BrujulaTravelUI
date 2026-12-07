@@ -1,0 +1,95 @@
+.paquete__resumen {
+  padding: 20px 24px 22px;
+}
+
+.paquete__resumen .datos {
+  margin-top: 0;
+}
+
+.paquete__lista {
+  margin-top: 18px;
+}
+
+.paquete__lista ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+
+/* El itinerario es un sendero: una línea punteada con una parada por día. */
+.itinerario {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 30px;
+  list-style: none;
+}
+
+.itinerario::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 16px;
+  bottom: 16px;
+  border-left: 2px dashed var(--helecho);
+}
+
+.itinerario > li {
+  position: relative;
+  padding: 16px 20px 18px;
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--bruma);
+}
+
+.itinerario > li::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--esmeralda);
+  border-radius: 50%;
+  background: var(--niebla);
+}
+
+.itinerario h3 {
+  margin: 0 0 8px;
+}
+
+.itinerario ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itinerario time {
+  display: inline-block;
+  min-width: 3.4em;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--esmeralda);
+}
+
+.transportes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transportes li {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--bruma);
+}

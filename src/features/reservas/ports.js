@@ -1,4 +1,4 @@
-const METODOS = ['listar', 'obtener']
+const METODOS = ['listar', 'obtener', 'listarPorUsuario']
 
 export function comoPuertoDeReservas(adapter) {
   for (const metodo of METODOS) {
