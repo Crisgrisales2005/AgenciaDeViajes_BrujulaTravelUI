@@ -4,7 +4,7 @@ import App from './App.jsx'
 
 // Recorridos completos por la navegación, con el backend simulado.
 // Los identificadores tienen la forma real (24 caracteres) para comprobar que nunca se muestran.
-const DEMO = '6b0c5ca462b5e2cb5e9e39d0'
+const DEMO = 'f2a01b31016a5ea651516456'
 const CLIENTE = 'cfe4986a945055fb75e31065'
 const AGENTE = 'b9df44b23d2bd8407ed05c6e'
 const PAQUETE = '5ad0079195bef6cc7741b982'

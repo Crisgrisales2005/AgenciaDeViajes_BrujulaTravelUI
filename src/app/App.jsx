@@ -51,7 +51,7 @@ const agenteService = crearAgenteService(agenteApi)
 
 // No hay inicio de sesión: «Mi cuenta» es la del cliente de demostración. El identificador
 // solo se usa para pedir datos; nunca se muestra.
-const USUARIO_DEMO = '6b0c5ca462b5e2cb5e9e39d0'
+const USUARIO_DEMO = 'f2a01b31016a5ea651516456'
 
 const PANTALLAS = new Set([
   'inicio',
